@@ -42,7 +42,7 @@
 | `pdf-designs/` | RAM Handover Report-ის PDF შაბლონი, შემოტანილი რეპოდან `syn-pdf-and-mail`. |
 | `support.js`, `image-slot.js` | Claude Design-ის runtime, რომელიც `.dc.html`-ს ბრაუზერში არენდერებს. |
 
-### ბოლო ეტაპზე გაკეთებული (PR #43–#48)
+### ბოლო ეტაპზე გაკეთებული (PR #43–#50)
 
 - **#43, #44: Digest B (grid).** ერთი dense ცხრილი თითო პროექტზე, AG Grid-ის სტილში. Requests, Direct bookings და Bookings ცხრილში group row-ებად ჩანს.
 - **#45: Login.** წითელ ღილაკებზე თეთრი ტექსტი.
@@ -98,7 +98,7 @@
 ### რეპო და ბრენჩი
 - რეპო: `easyvibesuxui-sketch/Log-in-and-email`. სამუშაო ბრენჩი: `claude/optimistic-meitner-18fs9q`. საბაზისო ბრენჩი: `main`.
 - ლაივ საიტი: https://easyvibesuxui-sketch.github.io/Log-in-and-email/ (ყოველი merge `main`-ში საიტს ანახლებს).
-- კანვასი (Claude Design artifact): https://claude.ai/artifact/VaUcMFtHrmoi1TmfEW8WxM. ბოლო ვერსია v68-ია.
+- კანვასი (Claude Design artifact): https://claude.ai/artifact/VaUcMFtHrmoi1TmfEW8WxM. ბოლო ვერსია v69-ია.
   - კომენტარები მოდის `https://claude.ai/code/artifact/e76c711b-c628-45d3-b051-0dd272a95e26`-ზე.
   - კომენტარს პასუხი მის thread-ში ეწერება, მაგრამ **resolve არ კეთდება**.
 - RAM Handover Report-ის რევიუს გვერდი: https://claude.ai/artifact/2UkZ3Mc3y3zWPTeMs5sWyY
