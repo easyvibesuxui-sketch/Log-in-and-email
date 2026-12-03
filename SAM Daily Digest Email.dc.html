@@ -387,6 +387,7 @@ class Component extends DCLogic {
         const items = types.flatMap(t => t.groups.filter(g => g.kind === kind).flatMap(g => g.items)).map((it, i, all) => {
           // grid (B) columns: dates, by and count get their own column; the rest stays under the title.
           // B leaves out Tag, Weight, Additional information and the created date.
+          // A request always asks for at least 1, so Qty is never empty (no "—").
           const dates = it.details.find(f => / dates$/.test(f.label));
           const by = it.details.find(f => / by$/.test(f.label));
           const qty = it.details.find(f => f.label === "Requested count");
@@ -397,7 +398,7 @@ class Component extends DCLogic {
           const isReqItem = kind === REQ;
           return Object.assign({}, it, { no: "#" + (i + 1), ruled: i < all.length - 1,
             start: from, end: to || "—", by: by ? by.value : "—",
-            qty: qty ? qty.value : "—", hasQty: isReqItem, noQty: !isReqItem,
+            qty: qty ? qty.value : "1", hasQty: isReqItem, noQty: !isReqItem,
             sub, hasSub: sub.length > 0,
             rowStyle: Object.assign({}, gridBase, { padding: "8px 0", alignItems: "baseline", textDecoration: "none", color: "#151515", fontSize: 12, lineHeight: "18px", transition: "background 140ms ease",
               borderBottom: i < all.length - 1 ? "1px solid #f1f1f1" : "none" }) });
