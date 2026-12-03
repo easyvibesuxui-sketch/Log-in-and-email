@@ -28,7 +28,7 @@ a:hover { color: #ff1900; }
   .dgb-num { text-align: left !important; }
   .dgb-ml { display: block !important; }
   .dgb-res { order: 0; } .dgb-item { order: 1; } .dgb-start { order: 2; } .dgb-end { order: 3; }
-  .dgb-qty { order: 4; } .dgb-by { order: 5; } .dgb-cr { order: 6; } .dgb-sub { order: 7; }
+  .dgb-qty { order: 4; } .dgb-by { order: 5; } .dgb-sub { order: 6; }
 }
 @media (max-width: 560px) {
   .dg-outer { padding: 24px 12px !important; }
@@ -120,13 +120,13 @@ a:hover { color: #ff1900; }
         
         
         <div class="dgb-table" style="padding: 0px 0px 4px;">
-          <div class="dgb-head" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; background: rgb(251, 251, 251); border-bottom: 1px solid rgb(167, 176, 179); font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9px; line-height: 12px; color: rgb(255, 25, 0); align-items: end;">
-            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align: right;">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div><div class="dgb-c" style="text-align: right;">Created</div>
+          <div class="dgb-head" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; background: rgb(251, 251, 251); border-bottom: 1px solid rgb(167, 176, 179); font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9px; line-height: 12px; color: rgb(255, 25, 0); align-items: end;">
+            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align: right;">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div>
           </div>
           
           <div class="dgb-group" style="display: flex; align-items: center; gap: 10px; padding: 10px 6px 6px; border-top-width: medium; border-top-style: none; border-top-color: currentcolor;"><span style="display: inline-block; font-family: FavoritExp, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.12em; font-weight: 500; padding: 4px 8px; border-radius: 8px; border: 1px solid rgb(21, 21, 21); background: rgb(255, 255, 255); color: rgb(21, 21, 21); line-height: 1; white-space: nowrap;"><span class="sc-interp">REQUESTS</span></span><span style="font-size: 11px; font-weight: 600; color: rgb(52, 52, 52);"><span class="sc-interp">6 items</span></span></div>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/1" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/1" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#1</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#1</span></span><span class="sc-interp">Equipment</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Excavator, crawler</span></div>
@@ -135,13 +135,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">13.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Jonas Richter</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 09:12</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Tag</span>: </span><span><span class="sc-interp">Earthworks</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Weight</span>: </span><span><span class="sc-interp">20 t – 25 t</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">GPS machine control required for both machines.</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/4" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/4" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#2</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#2</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Machine operator</span></div>
@@ -150,13 +147,12 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">13.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Jonas Richter</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 08:24</span></div>
             
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Certificate</span>: </span><span><span class="sc-interp">Excavator licence DGUV 308-001</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Early shift, start 06:30.</span></span></div>
+            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Certificate</span>: </span><span><span class="sc-interp">Excavator licence DGUV 308-001</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/5" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/5" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#3</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#3</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Electrician › High voltage</span></div>
@@ -165,13 +161,12 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">02.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">06.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Jonas Richter</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 10:00</span></div>
             
             <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Certificate</span>: </span><span><span class="sc-interp">Electrically skilled person (EFK)</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/6" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/6" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#4</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#4</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Surveyor › GNSS › Machine control set-up</span></div>
@@ -180,13 +175,12 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">26.10.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Lea Schubert</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 16:30</span></div>
             
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Certificate</span>: </span><span><span class="sc-interp">—</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Set up the 3D model on both excavators before work starts.</span></span></div>
+            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Certificate</span>: </span><span><span class="sc-interp">—</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/9" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/9" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#5</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#5</span></span><span class="sc-interp">Crew</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Concrete crew</span></div>
@@ -195,13 +189,12 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">09.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">20.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Jonas Richter</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 11:36</span></div>
             
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Tag</span>: </span><span><span class="sc-interp">Foundation</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Categories</span>: </span><span><span class="sc-interp">Concrete pump × 1, Internal vibrator × 2</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Qualifications</span>: </span><span><span class="sc-interp">Concrete worker × 4, Foreman × 1</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Pour of foundation slab axis A–D.</span></span></div>
+            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Categories</span>: </span><span><span class="sc-interp">Concrete pump × 1, Internal vibrator × 2</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Qualifications</span>: </span><span><span class="sc-interp">Concrete worker × 4, Foreman × 1</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/12" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/12" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#6</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#6</span></span><span class="sc-interp">Truck transport</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Low-loader</span></div>
@@ -210,16 +203,15 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 06:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">26.10.2026, 14:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 14:24</span></div>
             
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Equipment</span>: </span><span><span class="sc-interp">EX-1042 · Liebherr R 926</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Dimensions (L × H × W)</span>: </span><span><span class="sc-interp">9.80 × 3.20 × 3.00 m</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Weight</span>: </span><span><span class="sc-interp">25.4 t</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Permit for oversize transport is in place.</span></span></div>
+            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Equipment</span>: </span><span><span class="sc-interp">EX-1042 · Liebherr R 926</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Dimensions (L × H × W)</span>: </span><span><span class="sc-interp">9.80 × 3.20 × 3.00 m</span></span></div>
             
           </a>
           
           
           <div class="dgb-group" style="display: flex; align-items: center; gap: 10px; padding: 12px 6px 6px; border-top: 3px double rgb(167, 176, 179);"><span style="display: inline-block; font-family: FavoritExp, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.12em; font-weight: 500; padding: 4px 8px; border-radius: 8px; border: 1px solid rgb(254, 125, 0); background: rgb(254, 125, 0); color: rgb(255, 255, 255); line-height: 1; white-space: nowrap;"><span class="sc-interp">DIRECT BOOKINGS</span></span><span style="font-size: 11px; font-weight: 600; color: rgb(52, 52, 52);"><span class="sc-interp">3 items</span></span></div>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/2" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/2" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#1</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#1</span></span><span class="sc-interp">Equipment</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">EX-1042 · Liebherr R 926 · Excavator, crawler</span></div>
@@ -228,13 +220,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">06.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 13:42</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Deliver to gate 2, site entrance Billbrookdeich.</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/7" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/7" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#2</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#2</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Lukas Brandt · P-20318 · Site management › Foreman</span></div>
@@ -243,13 +232,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">20.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 12:12</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Also responsible for the concrete works.</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/10" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/10" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#3</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#3</span></span><span class="sc-interp">Crew</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Crew Nord 3 · Concrete crew</span></div>
@@ -258,16 +244,13 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">09.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">20.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 17:12</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Crew brings its own pump.</span></span></div>
             
           </a>
           
           
           <div class="dgb-group" style="display: flex; align-items: center; gap: 10px; padding: 12px 6px 6px; border-top: 3px double rgb(167, 176, 179);"><span style="display: inline-block; font-family: FavoritExp, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.12em; font-weight: 500; padding: 4px 8px; border-radius: 8px; border: 1px solid rgb(69, 154, 247); background: rgb(69, 154, 247); color: rgb(255, 255, 255); line-height: 1; white-space: nowrap;"><span class="sc-interp">BOOKINGS</span></span><span style="font-size: 11px; font-weight: 600; color: rgb(52, 52, 52);"><span class="sc-interp">3 items</span></span></div>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/3" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/3" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#1</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#1</span></span><span class="sc-interp">Equipment</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">EX-1057 · CAT 323 · Excavator, crawler</span></div>
@@ -276,11 +259,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">13.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 14:06</span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/8" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/8" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#2</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#2</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Mehmet Yilmaz · P-20977 · Machine operator</span></div>
@@ -289,11 +271,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">26.10.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">13.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 15:18</span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/11" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-200/plans/11" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#3</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#3</span></span><span class="sc-interp">Crew</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Crew Nord 5 · Formwork crew</span></div>
@@ -302,9 +283,6 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">02.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">06.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Sabine Hoffmann</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 18:48</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(21, 21, 21); font-weight: 600;"><span class="sc-interp">Additional information</span>: </span><span><span class="sc-interp">Formwork for foundation slab.</span></span></div>
             
           </a>
           
@@ -327,13 +305,13 @@ a:hover { color: #ff1900; }
         
         
         <div class="dgb-table" style="padding: 0px 0px 4px;">
-          <div class="dgb-head" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; background: rgb(251, 251, 251); border-bottom: 1px solid rgb(167, 176, 179); font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9px; line-height: 12px; color: rgb(255, 25, 0); align-items: end;">
-            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align: right;">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div><div class="dgb-c" style="text-align: right;">Created</div>
+          <div class="dgb-head" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; background: rgb(251, 251, 251); border-bottom: 1px solid rgb(167, 176, 179); font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9px; line-height: 12px; color: rgb(255, 25, 0); align-items: end;">
+            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align: right;">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div>
           </div>
           
           <div class="dgb-group" style="display: flex; align-items: center; gap: 10px; padding: 10px 6px 6px; border-top-width: medium; border-top-style: none; border-top-color: currentcolor;"><span style="display: inline-block; font-family: FavoritExp, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.12em; font-weight: 500; padding: 4px 8px; border-radius: 8px; border: 1px solid rgb(21, 21, 21); background: rgb(255, 255, 255); color: rgb(21, 21, 21); line-height: 1; white-space: nowrap;"><span class="sc-interp">REQUESTS</span></span><span style="font-size: 11px; font-weight: 600; color: rgb(52, 52, 52);"><span class="sc-interp">2 items</span></span></div>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/1" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/1" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom: 1px solid rgb(241, 241, 241);">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#1</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#1</span></span><span class="sc-interp">Equipment</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Mobile crane</span></div>
@@ -342,13 +320,10 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">03.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">05.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Tobias Krüger</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 19:30</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Tag</span>: </span><span><span class="sc-interp">Bridge deck</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Weight</span>: </span><span><span class="sc-interp">min. 40 t</span></span></div>
             
           </a>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/2" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/2" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#2</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#2</span></span><span class="sc-interp">Equipment</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Telehandler</span></div>
@@ -357,16 +332,13 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">04.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">14.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Requested by</span></span><span class="sc-interp">Tobias Krüger</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 20:06</span></div>
-            
-            <div class="dgb-c dgb-sub" style="grid-column: 3 / -1; margin-top: 3px; font-size: 11px; line-height: 1.5; color: rgb(21, 21, 21); overflow-wrap: anywhere;"><span style="color: rgb(52, 52, 52);"><span class="sc-interp"></span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Tag</span>: </span><span><span class="sc-interp">Bridge deck</span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">  ·  </span></span><span style="color: rgb(52, 52, 52);"><span class="sc-interp">Weight</span>: </span><span><span class="sc-interp">max. 4 t</span></span></div>
             
           </a>
           
           
           <div class="dgb-group" style="display: flex; align-items: center; gap: 10px; padding: 12px 6px 6px; border-top: 3px double rgb(167, 176, 179);"><span style="display: inline-block; font-family: FavoritExp, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.12em; font-weight: 500; padding: 4px 8px; border-radius: 8px; border: 1px solid rgb(69, 154, 247); background: rgb(69, 154, 247); color: rgb(255, 255, 255); line-height: 1; white-space: nowrap;"><span class="sc-interp">BOOKINGS</span></span><span style="font-size: 11px; font-weight: 600; color: rgb(52, 52, 52);"><span class="sc-interp">1 item</span></span></div>
           
-          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/3" style="display: grid; grid-template-columns: 30px 108px minmax(0px, 1fr) 36px 110px 110px 126px 112px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
+          <a class="dg-card dgb-row scp2" href="https://app.syniotec.com/projects/4711-315/plans/3" style="display: grid; grid-template-columns: 30px 120px minmax(0px, 1fr) 40px 120px 120px 150px; column-gap: 0px; padding: 8px 0px; align-items: baseline; text-decoration: none; color: rgb(21, 21, 21); font-size: 12px; line-height: 18px; transition: background 140ms; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;">
             <div class="dgb-c dgb-no" style="font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21);"><span class="sc-interp">#1</span></div>
             <div class="dgb-c dgb-res" style="color: rgb(52, 52, 52); font-weight: 500;"><span class="dgb-noin" style="display: none; font-family: FavoritExp, Helvetica, sans-serif; font-weight: 500; font-size: 9.5px; color: rgb(21, 21, 21); margin-right: 6px;"><span class="sc-interp">#1</span></span><span class="sc-interp">Person</span></div>
             <div class="dgb-c dgb-item" style="font-weight: 700; color: rgb(21, 21, 21);"><span class="sc-interp">Anja Vogel · P-21104 · Welder › Structural steel</span></div>
@@ -375,7 +347,6 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space: nowrap;"><span class="dgb-ml">Start</span><span class="sc-interp">03.11.2026, 07:00</span></div>
             <div class="dgb-c dgb-end" style="white-space: nowrap;"><span class="dgb-ml">End</span><span class="sc-interp">14.11.2026, 16:00</span></div>
             <div class="dgb-c dgb-by"><span class="dgb-ml"><span class="sc-interp">Booked by</span></span><span class="sc-interp">Tobias Krüger</span></div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align: right; white-space: nowrap; color: rgb(52, 52, 52);"><span class="dgb-ml">Created</span><span class="sc-interp">20.10.2026, 21:00</span></div>
             
           </a>
           

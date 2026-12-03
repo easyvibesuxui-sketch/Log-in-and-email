@@ -33,7 +33,7 @@ a:hover { color: #ff1900; }
   .dgb-num { text-align: left !important; }
   .dgb-ml { display: block !important; }
   .dgb-res { order: 0; } .dgb-item { order: 1; } .dgb-start { order: 2; } .dgb-end { order: 3; }
-  .dgb-qty { order: 4; } .dgb-by { order: 5; } .dgb-cr { order: 6; } .dgb-sub { order: 7; }
+  .dgb-qty { order: 4; } .dgb-by { order: 5; } .dgb-sub { order: 6; }
 }
 @media (max-width: 560px) {
   .dg-outer { padding: 24px 12px !important; }
@@ -157,7 +157,7 @@ a:hover { color: #ff1900; }
         <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ false }}">
         <div class="dgb-table" style="padding:0 0 4px">
           <div class="dgb-head" style="{{ gridHead }}">
-            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align:right">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div><div class="dgb-c" style="text-align:right">Created</div>
+            <div class="dgb-c">#</div><div class="dgb-c">Resource</div><div class="dgb-c">Item</div><div class="dgb-c" style="text-align:right">Qty</div><div class="dgb-c">Start</div><div class="dgb-c">End</div><div class="dgb-c">Requested / booked by</div>
           </div>
           <sc-for list="{{ p.kindGroups }}" as="g" hint-placeholder-count="3">
           <div class="dgb-group" style="{{ g.groupStyle }}"><span style="{{ g.pillStyle }}">{{ g.label }}</span><span style="font-size:11px;font-weight:600;color:#343434">{{ g.countLabel }}</span></div>
@@ -171,7 +171,6 @@ a:hover { color: #ff1900; }
             <div class="dgb-c dgb-start" style="white-space:nowrap"><span class="dgb-ml">Start</span>{{ it.start }}</div>
             <div class="dgb-c dgb-end" style="white-space:nowrap"><span class="dgb-ml">End</span>{{ it.end }}</div>
             <div class="dgb-c dgb-by"><span class="dgb-ml">{{ g.byLabel }}</span>{{ it.by }}</div>
-            <div class="dgb-c dgb-num dgb-cr" style="text-align:right;white-space:nowrap;color:#343434"><span class="dgb-ml">Created</span>{{ it.createdAt }}</div>
             <sc-if value="{{ it.hasSub }}" hint-placeholder-val="{{ true }}">
             <div class="dgb-c dgb-sub" style="grid-column:3 / -1;margin-top:3px;font-size:11px;line-height:1.5;color:#151515;overflow-wrap:anywhere"><sc-for list="{{ it.sub }}" as="f" hint-placeholder-count="2"><span style="color:#343434">{{ f.sep }}</span><span style="{{ f.labelStyle }}">{{ f.label }}: </span><span>{{ f.value }}</span></sc-for></div>
             </sc-if>
@@ -359,7 +358,7 @@ class Component extends DCLogic {
     const order = ["Equipment", "Person", "Crew", "Truck transport"];
     let tr = 0, tb = 0, ta = 0, total = 0;
     // version B (grid): # · Resource · Item · Qty · Start · End · By · Created
-    const gridBase = { display: "grid", gridTemplateColumns: "30px 108px minmax(0,1fr) 36px 110px 110px 126px 112px", columnGap: 0 };
+    const gridBase = { display: "grid", gridTemplateColumns: "30px 120px minmax(0,1fr) 40px 120px 120px 150px", columnGap: 0 };
     const projects = data.map(p => {
       let nr = 0, nb = 0, na = 0, seq = 0;
       const base = "https://app.syniotec.com/projects/" + p.cc;
@@ -386,15 +385,14 @@ class Component extends DCLogic {
       });
       const kindGroups = [REQ, BOOK, ASG].map(kind => {
         const items = types.flatMap(t => t.groups.filter(g => g.kind === kind).flatMap(g => g.items)).map((it, i, all) => {
-          // grid (B) columns: dates, by and count get their own column; the rest stays under the title
+          // grid (B) columns: dates, by and count get their own column; the rest stays under the title.
+          // B leaves out Tag, Weight, Additional information and the created date.
           const dates = it.details.find(f => / dates$/.test(f.label));
           const by = it.details.find(f => / by$/.test(f.label));
           const qty = it.details.find(f => f.label === "Requested count");
-          const extra = it.details.filter(f => f !== dates && f !== by && f !== qty);
+          const extra = it.details.filter(f => f !== dates && f !== by && f !== qty && f.label !== "Tag" && f.label !== "Weight");
           const [from, to] = dates ? dates.value.split(" – ") : ["—"];
-          const [cd, ct] = it.createdAt.split(", ");
           const sub = extra.map(f => ({ label: f.label, value: f.value, labelStyle: { color: "#343434" } }))
-            .concat(it.info ? [{ label: "Additional information", value: it.info, labelStyle: { color: "#151515", fontWeight: 600 } }] : [])
             .map((f, n) => Object.assign(f, { sep: n ? "  ·  " : "" }));
           const isReqItem = kind === REQ;
           return Object.assign({}, it, { no: "#" + (i + 1), ruled: i < all.length - 1,
