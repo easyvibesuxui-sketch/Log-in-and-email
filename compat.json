@@ -114,6 +114,12 @@
       "name": "SAM · E-mail · Daily digest B (grid)"
     },
     {
+      "path": "SAM Daily Digest Email Header Test.dc.html",
+      "title": "SAM Daily Digest Email Header Test",
+      "kind": "page",
+      "name": "SAM · E-mail · Daily digest · header test (24 h Recap)"
+    },
+    {
       "path": "SAM Daily Digest PDF.dc.html",
       "title": "SAM Daily Digest PDF",
       "kind": "page",
