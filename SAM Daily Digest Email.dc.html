@@ -66,6 +66,7 @@ a:hover { color: #ff1900; }
 
   <div style="{{ sheetStyle }}">
 
+    <sc-if value="{{ classicHeader }}" hint-placeholder-val="{{ true }}">
     <div class="dg-pad" style="background:linear-gradient(110deg,#151515 0%,#151515 42%,#343434 58%,#a7b0b3 82%,#f1f1f1 100%);color:#ffffff;padding:32px 44px 30px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #a7b0b3">
       <div>
         <div style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:34px;line-height:0.95;letter-spacing:0.01em">SAM</div>
@@ -73,6 +74,13 @@ a:hover { color: #ff1900; }
       </div>
       <div style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:17px;line-height:1;letter-spacing:-0.01em;padding-top:5px;color:#ff1900">syniotec</div>
     </div>
+    </sc-if>
+    <sc-if value="{{ recapHeader }}" hint-placeholder-val="{{ false }}">
+    <div class="dg-pad" style="padding:30px 44px 0">
+      <div style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:18px;line-height:1;letter-spacing:0.01em;color:#ff1900;margin:0 0 12px;white-space:pre">{{ recapKicker }}</div>
+      <img src="./uploads/syniotec-email-header.png" alt="syniotec" width="512" style="display:block;width:100%;max-width:512px;height:auto;border:0">
+    </div>
+    </sc-if>
 
     <div class="dg-pad" style="padding:44px 44px 8px">
       <h1 class="dg-h1" style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.14;letter-spacing:-0.01em;margin:0 0 16px;text-wrap:pretty">{{ title }}</h1>
@@ -293,7 +301,7 @@ a:hover { color: #ff1900; }
 </sc-if>
 </x-dc>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f1"/><rect x="0" y="0" width="100" height="26" fill="#151515"/><rect x="14" y="38" width="72" height="6" fill="#ff1900"/><rect x="14" y="52" width="60" height="4" fill="#151515"/><rect x="14" y="62" width="66" height="4" fill="#a7b0b3"/><rect x="14" y="72" width="50" height="4" fill="#a7b0b3"/></svg></template>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:720,&quot;height&quot;:3200},&quot;period&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;weekday&quot;,&quot;monday&quot;],&quot;default&quot;:&quot;weekday&quot;,&quot;tsType&quot;:&quot;&#39;weekday&#39; | &#39;monday&#39;&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;showSummary&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Blocks&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;email&quot;,&quot;email-b&quot;,&quot;pdf&quot;],&quot;default&quot;:&quot;email&quot;,&quot;tsType&quot;:&quot;&#39;email&#39; | &#39;email-b&#39; | &#39;pdf&#39;&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:720,&quot;height&quot;:3200},&quot;period&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;weekday&quot;,&quot;monday&quot;],&quot;default&quot;:&quot;weekday&quot;,&quot;tsType&quot;:&quot;&#39;weekday&#39; | &#39;monday&#39;&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;showSummary&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Blocks&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;email&quot;,&quot;email-b&quot;,&quot;pdf&quot;],&quot;default&quot;:&quot;email&quot;,&quot;tsType&quot;:&quot;&#39;email&#39; | &#39;email-b&#39; | &#39;pdf&#39;&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;header&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;classic&quot;,&quot;recap&quot;],&quot;default&quot;:&quot;classic&quot;,&quot;tsType&quot;:&quot;&#39;classic&#39; | &#39;recap&#39;&quot;,&quot;section&quot;:&quot;Content&quot;}}">
 class Component extends DCLogic {
   renderVals() {
     const monday = this.props.period === "monday";
@@ -426,6 +434,8 @@ class Component extends DCLogic {
       intervalShort,
       generatedAt: wd(end),
       isPdf: this.props.variant === "pdf", isEmail: this.props.variant !== "pdf",
+      classicHeader: this.props.header !== "recap", recapHeader: this.props.header === "recap",
+      recapKicker: monday ? "72 h  Recap" : "24 h  Recap",
       isGrid: this.props.variant === "email-b", isListA: this.props.variant !== "email-b",
       gridHead: Object.assign({}, gridBase, { padding: "8px 0", background: "#fbfbfb", borderBottom: "1px solid #a7b0b3", fontFamily: "'FavoritExp',Helvetica,sans-serif", fontWeight: 500, fontSize: 9, lineHeight: "12px", color: "#ff1900", alignItems: "end" }),
       sheetStyle: { maxWidth: this.props.variant === "email-b" ? 960 : 600, margin: "0 auto", background: "#ffffff" },
