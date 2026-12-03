@@ -47,8 +47,9 @@
 - **#43, #44: Digest B (grid).** ერთი dense ცხრილი თითო პროექტზე, AG Grid-ის სტილში. Requests, Direct bookings და Bookings ცხრილში group row-ებად ჩანს.
 - **#45: Login.** წითელ ღილაკებზე თეთრი ტექსტი.
 - **#46: B ვერსია.** ამოღებულია Created სვეტი, Tag, Weight და Additional information. A-სა და PDF-ში ეს ველები დარჩა.
-- **#47: B ვერსია, Qty.** მოთხოვნის Qty არასოდეს არის „—“. თუ რაოდენობა არ არის მითითებული, ჩანს `1`. ჯავშნებს Qty ცარიელი აქვთ.
+- **#47: B ვერსია, Qty.** მოთხოვნის Qty არასოდეს არის „—“. თუ რაოდენობა არ არის მითითებული, ჩანს `1`.
 - **#48: ახალი header-ის ტესტი.** მომხმარებლის მობაილის მეილის დიზაინიდან (Figma frame „Rental report email“, node `8236:4417`) ავიღეთ წითელი kicker „24 h  Recap“ (ორშაბათს „72 h  Recap“), ქვემოთ კი სურათი: შავი ზოლი თეთრი syniotec-ით და ტელეფონით (`uploads/syniotec-email-header.png`, 900×158 px). ჩაირთვება `header="recap"`-ით. A, B და PDF ძველი (classic) header-ით დარჩა.
+- **#50: Qty და პოზიცია.** B-ში direct bookings და bookings-საც აქვთ Qty `1`. პერსონის ჯავშნის სათაურში კვალიფიკაციის ბილიკის ნაცვლად ერთი პოზიციაა: „Lukas Brandt · P-20318 · Foreman“ (ადრე „Site management › Foreman“), „Anja Vogel · P-21104 · Welder“ (ადრე „Welder › Structural steel“). ეს ცვლილება A-ში, B-სა და PDF-შიც აისახა.
 
 ### Figma
 
@@ -79,7 +80,8 @@
 
 **B ვერსია**
 - B-ს მიზანი სწრაფი სკანირებაა. ამიტომ აქ ნაკლები ველია, ვიდრე A-ში და PDF-ში.
-- Qty-ის ნაგულისხმევი მნიშვნელობა 1-ია, რადგან მოთხოვნა ყოველთვის მინიმუმ 1 ერთეულზეა.
+- Qty-ის ნაგულისხმევი მნიშვნელობა 1-ია, რადგან მოთხოვნა ყოველთვის მინიმუმ 1 ერთეულზეა. ჯავშანი (direct booking / booking) ყოველთვის 1 რესურსია, ამიტომ მას Qty `1` აქვს.
+- პერსონის ჯავშანში (direct booking / booking) იწერება პოზიცია, ერთი დონით, და არა კვალიფიკაციის ბილიკი. მრავალდონიანი ბილიკი (`Electrician › High voltage`) მხოლოდ person request-ის სათაურშია, რადგან იქ ის კვალიფიკაციაა.
 
 **Header-ის ტესტი**
 - გაკეთდა ცალკე გვერდად და prop-ით, რომ A და B არ შეცვლილიყო.
@@ -125,7 +127,7 @@
   - რესურსის ტიპი: Equipment, Person, Crew, Truck transport;
   - სათაური, `createdAt`;
   - `details`: `{label, value}` სია, მაგალითად dates, by, qty, Tag, Weight, certificate, categories, qualifications, Additional information.
-- B-ს mapping `kindGroups`-შია: Tag, Weight და created date აქ იფილტრება; `qty: qty ? qty.value : "1"` მხოლოდ request-ზე მოქმედებს.
+- B-ს mapping `kindGroups`-შია: Tag, Weight და created date აქ იფილტრება; `qty: qty ? qty.value : "1"` ყველა ჩანაწერზე მოქმედებს (`hasQty: true`).
 - B-ს grid: `gridTemplateColumns: "30px 120px minmax(0,1fr) 40px 120px 120px 150px"`. სვეტები: # / Resource / Item / Qty / Start / End / Requested / booked by.
 - პროექტის ლინკი: `https://app.syniotec.com/projects/<cc>` (mock).
 
@@ -198,7 +200,8 @@
 | **Booking** | რესურსი, რომელიც მოთხოვნაზე მიენიჭა. ფერი Dodger Blue. |
 | **Resource types** | Equipment, Person, Crew, Truck transport. |
 | **Cost center** | პროექტის კოდი, მაგალითად `4711-200`. |
-| **Qualification path** | პიროვნების კვალიფიკაცია 1–3 დონით, მაგალითად `Electrician › High voltage`. |
+| **Qualification path** | პიროვნების კვალიფიკაცია 1–3 დონით, მაგალითად `Electrician › High voltage`. გამოიყენება person request-ის სათაურში. |
+| **Position** | პერსონის პოზიცია ჯავშანში (direct booking / booking), ერთი დონით, მაგალითად `Foreman`, `Welder`. სათაურის ფორმატი: სახელი · პერსონალის ნომერი · პოზიცია. |
 
 **Digest-ის განრიგი და რიგი**
 - **განრიგი:** ორშაბათიდან პარასკევამდე 07:00 Europe/Berlin, წინა 24 საათზე. შაბათ-კვირას მეილი არ იგზავნება. ორშაბათის მეილი პარასკევ–კვირას მოიცავს და სათაურად „Weekend Resource Digest“ აქვს (`period="monday"`).

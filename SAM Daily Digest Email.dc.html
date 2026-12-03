@@ -340,7 +340,7 @@ class Component extends DCLogic {
           item(REQ, "Machine operator", at(1.4), [F("Certificate", "Excavator licence DGUV 308-001"), F("Requested count", "2"), F("Request dates", "26.10.2026, 07:00 – 13.11.2026, 16:00"), F("Requested by", "Jonas Richter")], "Early shift, start 06:30."),
           item(REQ, "Electrician › High voltage", at(3.0), [F("Certificate", "Electrically skilled person (EFK)"), F("Requested count", "1"), F("Request dates", "02.11.2026, 07:00 – 06.11.2026, 16:00"), F("Requested by", "Jonas Richter")]),
           item(REQ, "Surveyor › GNSS › Machine control set-up", at(9.5), [F("Certificate", "—"), F("Requested count", "1"), F("Request dates", "26.10.2026, 07:00 – 26.10.2026, 16:00"), F("Requested by", "Lea Schubert")], "Set up the 3D model on both excavators before work starts."),
-          item(BOOK, "Lukas Brandt · P-20318 · Site management › Foreman", at(5.2), [F("Booking dates", "26.10.2026, 07:00 – 20.11.2026, 16:00"), F("Booked by", "Sabine Hoffmann")], "Also responsible for the concrete works."),
+          item(BOOK, "Lukas Brandt · P-20318 · Foreman", at(5.2), [F("Booking dates", "26.10.2026, 07:00 – 20.11.2026, 16:00"), F("Booked by", "Sabine Hoffmann")], "Also responsible for the concrete works."),
           item(ASG, "Mehmet Yilmaz · P-20977 · Machine operator", at(8.3), [F("Booking dates", "26.10.2026, 07:00 – 13.11.2026, 16:00"), F("Booked by", "Sabine Hoffmann")])
         ],
         Crew: [
@@ -358,7 +358,7 @@ class Component extends DCLogic {
           item(REQ, "Telehandler", at(13.1), [F("Requested count", "1"), F("Request dates", "04.11.2026, 07:00 – 14.11.2026, 16:00"), F("Tag", "Bridge deck"), W(null, 4), F("Requested by", "Tobias Krüger")])
         ],
         Person: [
-          item(ASG, "Anja Vogel · P-21104 · Welder › Structural steel", at(14.0), [F("Booking dates", "03.11.2026, 07:00 – 14.11.2026, 16:00"), F("Booked by", "Tobias Krüger")])
+          item(ASG, "Anja Vogel · P-21104 · Welder", at(14.0), [F("Booking dates", "03.11.2026, 07:00 – 14.11.2026, 16:00"), F("Booked by", "Tobias Krüger")])
         ]
       } }
     ];
@@ -403,10 +403,9 @@ class Component extends DCLogic {
           const [from, to] = dates ? dates.value.split(" – ") : ["—"];
           const sub = extra.map(f => ({ label: f.label, value: f.value, labelStyle: { color: "#343434" } }))
             .map((f, n) => Object.assign(f, { sep: n ? "  ·  " : "" }));
-          const isReqItem = kind === REQ;
           return Object.assign({}, it, { no: "#" + (i + 1), ruled: i < all.length - 1,
             start: from, end: to || "—", by: by ? by.value : "—",
-            qty: qty ? qty.value : "1", hasQty: isReqItem, noQty: !isReqItem,
+            qty: qty ? qty.value : "1", hasQty: true, noQty: false,
             sub, hasSub: sub.length > 0,
             rowStyle: Object.assign({}, gridBase, { padding: "8px 0", alignItems: "baseline", textDecoration: "none", color: "#151515", fontSize: 12, lineHeight: "18px", transition: "background 140ms ease",
               borderBottom: i < all.length - 1 ? "1px solid #f1f1f1" : "none" }) });
