@@ -81,31 +81,35 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
           </div>
         </div>
       </sc-if>
-      <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:23px;line-height:1.1;margin:0 0 6px">Login</h1>
+      <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:23px;line-height:1.1;margin:0 0 6px">Sign in</h1>
       <div style="font-size:12px;color:#a7b0b3;margin-bottom:32px">Enter your details to access your account</div>
 
+      <form onSubmit="{{ signIn }}" noValidate="novalidate">
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ emailLabelStyle }}">Email*</label>
-        <input type="email" value="{{ email }}" placeholder="{{ emailHint }}" onChange="{{ onEmail }}" onFocus="{{ focusEmail }}" onBlur="{{ blurEmail }}" style="position:absolute;left:0;bottom:10px;width:100%;box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;color:#f1f1f1;outline:none" />
+        <label for="login-email" style="{{ emailLabelStyle }}">Email<span aria-hidden="true">*</span></label>
+        <input id="login-email" name="email" type="email" autoComplete="username" required="required" aria-invalid="{{ emailInvalid }}" aria-describedby="{{ emailDescribedBy }}" value="{{ email }}" placeholder="{{ emailHint }}" onChange="{{ onEmail }}" onFocus="{{ focusEmail }}" onBlur="{{ blurEmail }}" style="position:absolute;left:0;bottom:10px;width:100%;box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;color:#f1f1f1;outline:none" />
       </div>
-      <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
-        <div role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">* This e-mail hasn't been added to {{ brandName }} by an administrator, so it can't be used to sign in. Ask your administrator to invite you.</div>
+      <sc-if value="{{ emailInvalid }}" hint-placeholder-val="{{ false }}">
+        <div id="login-email-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ emailErrText }}</div>
       </sc-if>
 
       <div style="height:34px"></div>
 
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ pwLabelStyle }}">Password*</label>
-        <input type="{{ pwType }}" value="{{ password }}" placeholder="{{ pwHint }}" onChange="{{ onPassword }}" onFocus="{{ focusPw }}" onBlur="{{ blurPw }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
-        <button type="button" onClick="{{ togglePw }}" aria-label="Show password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
+        <label for="login-password" style="{{ pwLabelStyle }}">Password<span aria-hidden="true">*</span></label>
+        <input id="login-password" name="password" type="{{ pwType }}" autoComplete="current-password" required="required" aria-invalid="{{ pwInvalid }}" aria-describedby="{{ pwDescribedBy }}" value="{{ password }}" placeholder="{{ pwHint }}" onChange="{{ onPassword }}" onFocus="{{ focusPw }}" onBlur="{{ blurPw }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
+        <button type="button" onClick="{{ togglePw }}" aria-label="{{ pwToggleLabel }}" aria-controls="login-password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg>
         </button>
       </div>
+      <sc-if value="{{ pwInvalid }}" hint-placeholder-val="{{ false }}">
+        <div id="login-password-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ pwErrText }}</div>
+      </sc-if>
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:44px">
         <label style="display:flex;align-items:center;gap:12px;font-size:13px;cursor:pointer">
           <span style="position:relative;width:18px;height:18px;flex:none;display:flex">
-            <input type="checkbox" checked="{{ remember }}" onChange="{{ onRemember }}" style="appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:2px solid #ffffff;background:transparent;cursor:pointer;flex:none" />
+            <input type="checkbox" name="remember" checked="{{ remember }}" onChange="{{ onRemember }}" style="appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:2px solid #ffffff;background:transparent;cursor:pointer;flex:none" />
             <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;inset:0;width:18px;height:18px;pointer-events:none;opacity:{{ checkOpacity }}"><path d="M5 12.5 10 17.5 19 7"></path></svg>
           </span>
           <span>Remember me</span>
@@ -113,7 +117,8 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
         <a href="#" onClick="{{ goRecovery }}" style="font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:3px" style-hover="color:#ff1900">Forgot password</a>
       </div>
 
-      <button type="button" onClick="{{ signIn }}" style="margin-top:52px;width:320px;max-width:100%;background:#ff1900;color:#ffffff;border:0;padding:15px 0;font-family:'FavoritExt',Helvetica,sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 140ms ease" style-hover="opacity:0.74">Sign in</button>
+      <button type="submit" style="margin-top:52px;width:320px;max-width:100%;background:#d91500;color:#ffffff;border:0;padding:15px 0;font-family:'FavoritExt',Helvetica,sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 140ms ease" style-hover="opacity:0.74">Sign in</button>
+      </form>
 
       <div style="display:flex;align-items:center;gap:14px;width:320px;max-width:100%;margin-top:26px">
         <span aria-hidden="true" style="flex:1;height:1px;background:#343434"></span>
@@ -131,7 +136,7 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
         </button>
       </div>
       <sc-if value="{{ ssoErr }}" hint-placeholder-val="{{ false }}">
-        <div role="alert" style="margin-top:12px;max-width:320px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">* This {{ ssoErrProvider }} account hasn't been added to {{ brandName }} by an administrator, so it can't be used to sign in. Ask your administrator to invite you.</div>
+        <div role="alert" style="margin-top:12px;max-width:320px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">This {{ ssoErrProvider }} account hasn't been added to {{ brandName }} by an administrator, so it can't be used to sign in. Ask your administrator to invite you.</div>
       </sc-if>
     </div>
     </sc-if>
@@ -145,15 +150,17 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
       <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.05;margin:0 0 10px">Recovery e-mail</h1>
       <div style="font-size:13px;color:#f1f1f1;margin-bottom:52px;text-wrap:pretty">Instruction to reset your password will be sent to this e-mail.</div>
 
+      <form onSubmit="{{ submitRecovery }}" noValidate="novalidate">
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ recoveryLabelStyle }}">Email*</label>
-        <input type="email" value="{{ recoveryEmail }}" placeholder="{{ recoveryHint }}" onChange="{{ onRecoveryEmail }}" onFocus="{{ focusRecovery }}" onBlur="{{ blurRecovery }}" style="position:absolute;left:0;bottom:10px;width:100%;box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;color:#f1f1f1;outline:none" />
+        <label for="recovery-email" style="{{ recoveryLabelStyle }}">Email<span aria-hidden="true">*</span></label>
+        <input id="recovery-email" name="email" type="email" autoComplete="email" required="required" aria-invalid="{{ recoveryError }}" aria-describedby="{{ recoveryDescribedBy }}" value="{{ recoveryEmail }}" placeholder="{{ recoveryHint }}" onChange="{{ onRecoveryEmail }}" onFocus="{{ focusRecovery }}" onBlur="{{ blurRecovery }}" style="position:absolute;left:0;bottom:10px;width:100%;box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;color:#f1f1f1;outline:none" />
       </div>
       <sc-if value="{{ recoveryError }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f">* Enter a valid e-mail address.</div>
+        <div id="recovery-email-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ recoveryErrorText }}</div>
       </sc-if>
 
-      <button type="button" disabled="{{ sendDisabled }}" onClick="{{ goCode }}" style="{{ sendBtnStyle }}">Send code</button>
+      <button type="submit" style="{{ sendBtnStyle }}">Send code</button>
+      </form>
     </div>
     </sc-if>
 
@@ -166,11 +173,15 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
       <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.05;margin:0 0 10px">Enter code</h1>
       <div style="font-size:13px;color:#f1f1f1;margin-bottom:46px;text-wrap:pretty">We sent a 6-digit code to {{ recoveryEmailShown }}. It expires in 10 minutes.</div>
 
-      <div class="r-code" style="display:flex;gap:14px">
+      <form onSubmit="{{ submitCode }}" noValidate="novalidate">
+      <div class="r-code" role="group" aria-label="6-digit code" style="display:flex;gap:14px">
         <sc-for list="{{ codeCells }}" as="cell" hint-placeholder-count="6">
-          <input type="text" inputMode="numeric" maxLength="1" value="{{ cell.value }}" onChange="{{ cell.onChange }}" onKeyDown="{{ cell.onKeyDown }}" class="r-code-cell" style="width:56px;height:64px;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #a7b0b3;text-align:center;font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:26px;color:#fff;outline:none" style-focus="border-bottom-color:#ffffff" />
+          <input id="{{ cell.id }}" name="{{ cell.id }}" type="text" inputMode="numeric" autoComplete="{{ cell.ac }}" maxLength="1" aria-label="{{ cell.label }}" aria-invalid="{{ cell.invalid }}" aria-describedby="{{ codeDescribedBy }}" value="{{ cell.value }}" onChange="{{ cell.onChange }}" onKeyDown="{{ cell.onKeyDown }}" class="r-code-cell" style="width:56px;height:64px;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #a7b0b3;text-align:center;font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:26px;color:#fff;outline:none" style-focus="border-bottom-color:#ffffff" />
         </sc-for>
       </div>
+      <sc-if value="{{ codeError }}" hint-placeholder-val="{{ false }}">
+        <div id="code-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">Enter all 6 digits of the code.</div>
+      </sc-if>
 
       <div style="margin-top:26px;min-height:19px">
         <sc-if value="{{ resendIdle }}" hint-placeholder-val="{{ true }}">
@@ -186,7 +197,8 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
         </sc-if>
       </div>
 
-      <button type="button" disabled="{{ verifyDisabled }}" onClick="{{ goReset }}" style="{{ verifyBtnStyle }}">Verify code</button>
+      <button type="submit" style="{{ verifyBtnStyle }}">Verify code</button>
+      </form>
     </div>
     </sc-if>
 
@@ -199,33 +211,39 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
       <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.05;margin:0 0 10px">New password</h1>
       <div style="font-size:13px;color:#f1f1f1;margin-bottom:40px;text-wrap:pretty">Choose a new password for your account.</div>
 
+      <form onSubmit="{{ submitReset }}" noValidate="novalidate">
+      <input type="email" name="username" autoComplete="username" value="{{ recoveryEmail }}" readOnly="readonly" hidden="hidden" />
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ np1LabelStyle }}">New password*</label>
-        <input type="{{ npType }}" value="{{ np1 }}" onChange="{{ onNp1 }}" onFocus="{{ focusNp1 }}" onBlur="{{ blurNp1 }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
-        <button type="button" onClick="{{ toggleNp }}" aria-label="Show password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
+        <label for="reset-password" style="{{ np1LabelStyle }}">New password<span aria-hidden="true">*</span></label>
+        <input id="reset-password" name="new-password" type="{{ npType }}" autoComplete="new-password" required="required" aria-invalid="{{ np1Invalid }}" aria-describedby="{{ np1DescribedBy }}" value="{{ np1 }}" onChange="{{ onNp1 }}" onFocus="{{ focusNp1 }}" onBlur="{{ blurNp1 }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
+        <button type="button" onClick="{{ toggleNp }}" aria-label="{{ npToggleLabel }}" aria-controls="reset-password reset-password-repeat" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg>
         </button>
       </div>
+      <sc-if value="{{ np1Invalid }}" hint-placeholder-val="{{ false }}">
+        <div id="reset-password-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ np1ErrText }}</div>
+      </sc-if>
 
-      <div style="margin-top:16px;display:grid;gap:6px">
+      <div id="reset-password-rules" style="margin-top:16px;display:grid;gap:6px">
         <sc-for list="{{ npReqs }}" as="r" hint-placeholder-count="5">
-          <div style="{{ r.textStyle }}">* {{ r.label }}</div>
+          <div style="{{ r.textStyle }}">{{ r.label }}</div>
         </sc-for>
       </div>
       <div style="height:34px"></div>
 
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ np2LabelStyle }}">Repeat new password*</label>
-        <input type="{{ npType }}" value="{{ np2 }}" onChange="{{ onNp2 }}" onFocus="{{ focusNp2 }}" onBlur="{{ blurNp2 }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
-        <button type="button" onClick="{{ toggleNp }}" aria-label="Show password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
+        <label for="reset-password-repeat" style="{{ np2LabelStyle }}">Repeat new password<span aria-hidden="true">*</span></label>
+        <input id="reset-password-repeat" name="new-password-repeat" type="{{ npType }}" autoComplete="new-password" required="required" aria-invalid="{{ np2Invalid }}" aria-describedby="{{ np2DescribedBy }}" value="{{ np2 }}" onChange="{{ onNp2 }}" onFocus="{{ focusNp2 }}" onBlur="{{ blurNp2 }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
+        <button type="button" onClick="{{ toggleNp }}" aria-label="{{ npToggleLabel }}" aria-controls="reset-password reset-password-repeat" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg>
         </button>
       </div>
-      <sc-if value="{{ mismatch }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f">* Passwords don't match.</div>
+      <sc-if value="{{ np2Invalid }}" hint-placeholder-val="{{ false }}">
+        <div id="reset-password-repeat-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ np2ErrText }}</div>
       </sc-if>
 
-      <button type="button" disabled="{{ saveDisabled }}" onClick="{{ goDone }}" style="{{ saveBtnStyle }}">Save password</button>
+      <button type="submit" style="{{ saveBtnStyle }}">Save password</button>
+      </form>
     </div>
     </sc-if>
 
@@ -233,7 +251,7 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
     <div style="max-width:470px;width:100%">
       <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.05;margin:0 0 10px">Password updated</h1>
       <div style="font-size:13px;color:#f1f1f1;text-wrap:pretty">You can now sign in with your new password.</div>
-      <button type="button" onClick="{{ goLogin }}" style="margin-top:52px;width:320px;max-width:100%;background:#ff1900;color:#ffffff;border:0;padding:15px 0;font-family:'FavoritExt',Helvetica,sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 140ms ease" style-hover="opacity:0.74">Back to login</button>
+      <button type="button" onClick="{{ goLogin }}" style="margin-top:52px;width:320px;max-width:100%;background:#d91500;color:#ffffff;border:0;padding:15px 0;font-family:'FavoritExt',Helvetica,sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 140ms ease" style-hover="opacity:0.74">Back to sign in</button>
     </div>
     </sc-if>
 
@@ -260,35 +278,41 @@ input:-webkit-autofill { -webkit-text-fill-color: #ffffff; transition: backgroun
       <h1 style="font-family:'FavoritExp',Helvetica,sans-serif;font-weight:500;font-size:32px;line-height:1.1;margin:0 0 12px">Welcome, <span>{{ firstName }}</span>!</h1>
       <div style="font-size:13px;line-height:1.45;color:#f1f1f1;margin-bottom:36px;text-wrap:pretty">Set a password for {{ workEmail }} to activate your account, or join with Google or Microsoft.</div>
 
+      <form onSubmit="{{ submitWelcome }}" noValidate="novalidate">
+      <input type="email" name="username" autoComplete="username" value="{{ workEmail }}" readOnly="readonly" hidden="hidden" />
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ sp1.labelStyle }}">New password*</label>
-        <input type="{{ spType }}" value="{{ sp1.value }}" onChange="{{ sp1.onChange }}" onFocus="{{ sp1.onFocus }}" onBlur="{{ sp1.onBlur }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
-        <button type="button" onClick="{{ toggleSp }}" aria-label="Show password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
+        <label for="welcome-password" style="{{ sp1.labelStyle }}">New password<span aria-hidden="true">*</span></label>
+        <input id="welcome-password" name="new-password" type="{{ spType }}" autoComplete="new-password" required="required" aria-invalid="{{ sp1Invalid }}" aria-describedby="{{ sp1DescribedBy }}" value="{{ sp1.value }}" onChange="{{ sp1.onChange }}" onFocus="{{ sp1.onFocus }}" onBlur="{{ sp1.onBlur }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
+        <button type="button" onClick="{{ toggleSp }}" aria-label="{{ spToggleLabel }}" aria-controls="welcome-password welcome-password-repeat" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg>
         </button>
       </div>
-      <div style="margin-top:16px;display:grid;gap:6px">
+      <sc-if value="{{ sp1Invalid }}" hint-placeholder-val="{{ false }}">
+        <div id="welcome-password-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ sp1ErrText }}</div>
+      </sc-if>
+      <div id="welcome-password-rules" style="margin-top:16px;display:grid;gap:6px">
         <sc-for list="{{ pwReqs }}" as="r" hint-placeholder-count="5">
-          <div style="{{ r.textStyle }}">* {{ r.label }}</div>
+          <div style="{{ r.textStyle }}">{{ r.label }}</div>
         </sc-for>
       </div>
 
       <div style="height:30px"></div>
 
       <div style="position:relative;height:64px;border-bottom:1px solid #a7b0b3">
-        <label style="{{ sp2.labelStyle }}">Repeat new password*</label>
-        <input type="{{ spType }}" value="{{ sp2.value }}" onChange="{{ sp2.onChange }}" onFocus="{{ sp2.onFocus }}" onBlur="{{ sp2.onBlur }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
-        <button type="button" onClick="{{ toggleSp }}" aria-label="Show password" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
+        <label for="welcome-password-repeat" style="{{ sp2.labelStyle }}">Repeat new password<span aria-hidden="true">*</span></label>
+        <input id="welcome-password-repeat" name="new-password-repeat" type="{{ spType }}" autoComplete="new-password" required="required" aria-invalid="{{ sp2Invalid }}" aria-describedby="{{ sp2DescribedBy }}" value="{{ sp2.value }}" onChange="{{ sp2.onChange }}" onFocus="{{ sp2.onFocus }}" onBlur="{{ sp2.onBlur }}" style="position:absolute;left:0;bottom:10px;width:calc(100% - 32px);box-sizing:border-box;background:transparent;border:0;padding:0;font-family:inherit;font-size:16px;letter-spacing:0.04em;color:#f1f1f1;outline:none" />
+        <button type="button" onClick="{{ toggleSp }}" aria-label="{{ spToggleLabel }}" aria-controls="welcome-password welcome-password-repeat" style="position:absolute;right:0;bottom:10px;background:none;border:0;padding:0;cursor:pointer;color:#a7b0b3;display:flex;align-items:center" style-hover="color:#ffffff">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12Z"></path><circle cx="12" cy="12" r="3.1"></circle></svg>
         </button>
       </div>
-      <sc-if value="{{ spMismatch }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f">* Passwords don't match.</div>
+      <sc-if value="{{ sp2Invalid }}" hint-placeholder-val="{{ false }}">
+        <div id="welcome-password-repeat-error" role="alert" style="margin-top:9px;font-size:12px;font-weight:500;line-height:1.4;color:#ffb30f;text-wrap:pretty">{{ sp2ErrText }}</div>
       </sc-if>
 
       <div style="display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:28px">
-        <button type="button" disabled="{{ setupDisabled }}" onClick="{{ startSetup }}" style="{{ setupBtnStyle }}">Join {{ brandName }}</button>
+        <button type="submit" style="{{ setupBtnStyle }}">Join {{ brandName }}</button>
       </div>
+      </form>
 
       <div style="display:flex;align-items:center;gap:14px;width:320px;max-width:100%;margin-top:26px">
         <span aria-hidden="true" style="flex:1;height:1px;background:#343434"></span>
@@ -331,12 +355,13 @@ class Component extends DCLogic {
   state = { step: null, activated: false, email: "", password: "", show: false, remember: false,
             rEmail: "", rTouched: false, code: ["","","","","",""], np1: "", np2: "", npShow: false,
             sp1: "", sp2: "", spShow: false, focus: {}, loginErr: "",
-            resent: false, resendLeft: 0 };
+            resent: false, resendLeft: 0,
+            lTried: false, rTried: false, codeTried: false, npTried: false, spTried: false };
 
   doResend(e) {
     if (e) e.preventDefault();
     if (this._rt) clearInterval(this._rt);
-    this.setState({ resent: true, resendLeft: 30, code: ["","","","","",""] });
+    this.setState({ resent: true, resendLeft: 30, code: ["","","","","",""], codeTried: false });
     this._rt = setInterval(() => {
       const left = this.state.resendLeft - 1;
       if (left <= 0) { clearInterval(this._rt); this._rt = null; this.setState({ resent: false, resendLeft: 0 }); }
@@ -346,13 +371,13 @@ class Component extends DCLogic {
 
   componentWillUnmount() { if (this._rt) clearInterval(this._rt); }
 
-  sfield(key, hint) {
+  sfield(key, hint, err) {
     const v = this.state[key] || "";
     const up = !!this.state.focus[key] || !!v;
     return {
       value: v,
       placeholder: up ? (hint || "") : "",
-      labelStyle: this.label(up, "#ffffff"),
+      labelStyle: this.label(up, err ? "#ffb30f" : "#ffffff"),
       onChange: e => { const val = e.target.value; this.setState({ [key]: val }); },
       onFocus: () => this.setState(s => ({ focus: { ...s.focus, [key]: true } })),
       onBlur: () => this.setState(s => ({ focus: { ...s.focus, [key]: false } }))
@@ -365,13 +390,119 @@ class Component extends DCLogic {
       top: up ? 0 : 32, fontSize: up ? 12 : 15 };
   }
 
-  btn(disabled) {
+  btn() {
+    // Primary action: always enabled (a press with missing input shows the reason under the field).
+    // #d91500 keeps white 14px bold text at 4.5:1 or more (Candy Apple #ff1900 was 3.9:1).
     return { marginTop: 52, width: 320, maxWidth: "100%", border: 0, padding: "15px 0",
       fontFamily: "'FavoritExt',Helvetica,sans-serif", fontWeight: 700, fontSize: 14,
-      transition: "background 140ms ease",
-      background: disabled ? "#b9b9b9" : "#ff1900",
-      color: disabled ? "#343434" : "#ffffff",
-      cursor: disabled ? "not-allowed" : "pointer" };
+      transition: "opacity 140ms ease", background: "#d91500", color: "#ffffff", cursor: "pointer" };
+  }
+
+  stop(e) { if (e && e.preventDefault) e.preventDefault(); }
+
+  // move focus to the first field that needs attention, inside the submitted form
+  focusIn(form, id) {
+    setTimeout(() => {
+      try {
+        const el = form && form.querySelector ? form.querySelector("#" + id) : document.getElementById(id);
+        if (el) el.focus();
+      } catch (e) {}
+    }, 0);
+  }
+
+  emailProblem(v) {
+    const t = (v || "").trim();
+    if (!t) return "Enter your e-mail.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return "Enter a valid e-mail address.";
+    return "";
+  }
+
+  rules(pw) {
+    return [["Password requires at least 8 characters", pw.length >= 8],
+      ["Password requires at least 1 number", /[0-9]/.test(pw)],
+      ["Password requires at least 1 uppercase letter", /[A-Z]/.test(pw)],
+      ["Password requires at least 1 lowercase letter", /[a-z]/.test(pw)],
+      ["Password requires at least 1 special character", /[^A-Za-z0-9\s]/.test(pw)]];
+  }
+
+  pwProblem(pw) {
+    if (!pw) return "Enter a new password.";
+    if (!this.rules(pw).every(r => r[1])) return "This password doesn't meet all the requirements below.";
+    return "";
+  }
+
+  repeatProblem(p1, p2) {
+    if (!p2) return "Repeat your new password.";
+    if (p1 !== p2) return "Passwords don't match.";
+    return "";
+  }
+
+  submitLogin(e) {
+    this.stop(e);
+    const form = e && e.currentTarget;
+    const s = this.state;
+    const eErr = this.emailProblem(s.email), pErr = s.password ? "" : "Enter your password.";
+    if (eErr || pErr) {
+      this.setState({ lTried: true, loginErr: "" });
+      this.focusIn(form, eErr ? "login-email" : "login-password");
+      return;
+    }
+    const known = (this.props.workEmail ?? "m.becker@baugruppe-nord.de").trim().toLowerCase();
+    if (s.email.trim().toLowerCase() !== known) {
+      this.setState({ lTried: true, loginErr: "email" });
+      this.focusIn(form, "login-email");
+      return;
+    }
+    window.location.hash = "email";
+  }
+
+  submitRecovery(e) {
+    this.stop(e);
+    const form = e && e.currentTarget;
+    if (this.emailProblem(this.state.rEmail)) {
+      this.setState({ rTried: true });
+      this.focusIn(form, "recovery-email");
+      return;
+    }
+    this.go("code")();
+  }
+
+  submitCode(e) {
+    this.stop(e);
+    const form = e && e.currentTarget;
+    const empty = this.state.code.findIndex(c => c.length !== 1);
+    if (empty > -1) {
+      this.setState({ codeTried: true });
+      this.focusIn(form, "code-digit-" + (empty + 1));
+      return;
+    }
+    this.go("reset")();
+  }
+
+  submitReset(e) {
+    this.stop(e);
+    const form = e && e.currentTarget;
+    const s = this.state;
+    const p = this.pwProblem(s.np1), r = this.repeatProblem(s.np1, s.np2);
+    if (p || r) {
+      this.setState({ npTried: true });
+      this.focusIn(form, p ? "reset-password" : "reset-password-repeat");
+      return;
+    }
+    this.go("done")();
+  }
+
+  submitWelcome(e) {
+    this.stop(e);
+    const form = e && e.currentTarget;
+    const s = this.state;
+    const p = this.pwProblem(s.sp1), r = this.repeatProblem(s.sp1, s.sp2);
+    if (p || r) {
+      this.setState({ spTried: true });
+      this.focusIn(form, p ? "welcome-password" : "welcome-password-repeat");
+      return;
+    }
+    this.activate();
   }
 
   componentDidMount() {
@@ -404,10 +535,11 @@ class Component extends DCLogic {
     else window.location.hash = "email";
   }
 
-  go(step) { return e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ step, activated: false }); }; }
+  go(step) { return e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ step, activated: false,
+    lTried: false, rTried: false, codeTried: false, npTried: false, spTried: false }); }; }
 
   activate() {
-    this.setState({ step: "login", activated: true, loginErr: "",
+    this.setState({ step: "login", activated: true, loginErr: "", lTried: false, spTried: false,
       email: this.props.workEmail ?? "m.becker@baugruppe-nord.de", password: "" });
   }
 
@@ -424,27 +556,30 @@ class Component extends DCLogic {
     const propStep = urlSteps.indexOf(this.props.startStep) > -1 ? this.props.startStep : null;
     const errHashes = ["not-invited", "not-invited-google", "not-invited-microsoft"];
     const step = s.step ?? (urlStep === "used" || errHashes.indexOf(urlStep) > -1 ? "login" : null) ?? (urlSteps.indexOf(urlStep) > -1 ? urlStep : null) ?? propStep ?? "login";
-    const known = [(this.props.workEmail ?? "m.becker@baugruppe-nord.de").trim().toLowerCase()];
+    const brandName = this.props.brand === "RAM" ? "RAM" : "SAM";
     const hasError = (this.props.errorState ?? false) || s.loginErr === "email";
+    const emailErrText = hasError
+      ? "This e-mail hasn't been added to " + brandName + " by an administrator, so it can't be used to sign in. Ask your administrator to invite you."
+      : (s.lTried ? this.emailProblem(s.email) : "");
+    const pwErrText = s.lTried && !s.password ? "Enter your password." : "";
     const ssoErr = s.loginErr === "Google" || s.loginErr === "Microsoft";
     const emailUp = s.emailFocus || !!s.email;
     const pwUp = s.pwFocus || !!s.password;
     const rUp = s.rFocus || !!s.rEmail;
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.rEmail.trim());
-    const codeFull = s.code.every(c => c.length === 1);
-    const rules = pw => [["Password requires at least 8 characters", pw.length >= 8],
-      ["Password requires at least 1 number", /[0-9]/.test(pw)],
-      ["Password requires at least 1 uppercase letter", /[A-Z]/.test(pw)],
-      ["Password requires at least 1 lowercase letter", /[a-z]/.test(pw)],
-      ["Password requires at least 1 special character", /[^A-Za-z0-9\s]/.test(pw)]];
-    const reqList = pw => rules(pw).map(([label, ok]) => ({ label,
+    const validEmail = !this.emailProblem(s.rEmail);
+    // recovery: format error after leaving a filled field, any error after pressing "Send code"
+    const recoveryErrorText = s.rTried ? this.emailProblem(s.rEmail)
+      : (s.rTouched && !!s.rEmail && !validEmail ? "Enter a valid e-mail address." : "");
+    const codeError = !!s.codeTried && !s.code.every(c => c.length === 1);
+    const reqList = pw => this.rules(pw).map(([label, ok]) => ({ label,
       textStyle: { fontSize: 13, lineHeight: "18px", color: ok ? "#71c562" : "#a7b0b3", transition: "color 180ms ease" } }));
-    const strong = rules(s.np1).every(r => r[1]);
-    const mismatch = !!s.np2 && s.np1 !== s.np2;
-
-    const spStrong = rules(s.sp1).every(r => r[1]);
-    const spMismatch = !!s.sp2 && s.sp1 !== s.sp2;
-    const setupOk = spStrong && !!s.sp2 && s.sp1 === s.sp2;
+    // new-password fields: errors after pressing the button; a mismatch also shows while typing
+    const liveMismatch = (p1, p2) => (!!p2 && p1 !== p2 ? "Passwords don't match." : "");
+    const np1ErrText = s.npTried ? this.pwProblem(s.np1) : "";
+    const np2ErrText = s.npTried ? this.repeatProblem(s.np1, s.np2) : liveMismatch(s.np1, s.np2);
+    const sp1ErrText = s.spTried ? this.pwProblem(s.sp1) : "";
+    const sp2ErrText = s.spTried ? this.repeatProblem(s.sp1, s.sp2) : liveMismatch(s.sp1, s.sp2);
+    const describe = (errId, err, extra) => [err ? errId : "", extra || ""].filter(Boolean).join(" ") || undefined;
 
     return {
       isAuth: ["login", "recovery", "code", "reset", "done", "welcome", "invalid"].indexOf(step) > -1,
@@ -454,20 +589,17 @@ class Component extends DCLogic {
       ssoJoin: () => this.activate(),
       ssoGoogle: () => this.sso("Google"), ssoMicrosoft: () => this.sso("Microsoft"),
       ssoErr, ssoErrProvider: ssoErr ? s.loginErr : "",
-      signIn: e => {
-        if (e && e.preventDefault) e.preventDefault();
-        const em = s.email.trim().toLowerCase();
-        if (em && known.indexOf(em) < 0) { this.setState({ loginErr: "email" }); return; }
-        window.location.hash = "email";
-      },
+      signIn: e => this.submitLogin(e),
 
-      sp1: this.sfield("sp1"), sp2: this.sfield("sp2"),
+      submitWelcome: e => this.submitWelcome(e),
+      sp1: this.sfield("sp1", "", !!sp1ErrText), sp2: this.sfield("sp2", "", !!sp2ErrText),
       spType: s.spShow ? "text" : "password",
+      spToggleLabel: s.spShow ? "Hide password" : "Show password",
       toggleSp: () => this.setState(x => ({ spShow: !x.spShow })),
-      spMismatch,
+      sp1Invalid: !!sp1ErrText, sp1ErrText, sp1DescribedBy: describe("welcome-password-error", sp1ErrText, "welcome-password-rules"),
+      sp2Invalid: !!sp2ErrText, sp2ErrText, sp2DescribedBy: describe("welcome-password-repeat-error", sp2ErrText),
       pwReqs: reqList(s.sp1), npReqs: reqList(s.np1),
-      setupDisabled: !setupOk,
-      setupBtnStyle: Object.assign(this.btn(!setupOk), { marginTop: 12 }),
+      setupBtnStyle: Object.assign(this.btn(), { marginTop: 12 }),
       firstName: this.props.firstName ?? "Max",
       workEmail: this.props.workEmail ?? "m.becker@baugruppe-nord.de",
       resendIdle: !this.state.resent, resendSent: !!this.state.resent,
@@ -477,7 +609,7 @@ class Component extends DCLogic {
       isLogin: step === "login", isRecovery: step === "recovery", isCode: step === "code",
       isReset: step === "reset", isDone: step === "done", isInvalid: step === "invalid",
       isRam: this.props.brand === "RAM", isSam: this.props.brand !== "RAM",
-      brandName: this.props.brand === "RAM" ? "RAM" : "SAM",
+      brandName,
       brandFull: this.props.brand === "RAM" ? "RENTAL ASSET MANAGER" : "SMART ASSET MANAGER",
       goEmail: () => { window.location.hash = "email"; },
       goLogin: this.go("login"), goRecovery: this.go("recovery"), goCode: this.go("code"),
@@ -485,8 +617,11 @@ class Component extends DCLogic {
       noop: e => e.preventDefault(),
 
       hasError,
-      emailLabelStyle: this.label(emailUp, hasError ? "#ffb30f" : "#fff"),
-      pwLabelStyle: this.label(pwUp, "#fff"),
+      emailInvalid: !!emailErrText, emailErrText, emailDescribedBy: describe("login-email-error", emailErrText),
+      pwInvalid: !!pwErrText, pwErrText, pwDescribedBy: describe("login-password-error", pwErrText),
+      pwToggleLabel: s.show ? "Hide password" : "Show password",
+      emailLabelStyle: this.label(emailUp, emailErrText ? "#ffb30f" : "#fff"),
+      pwLabelStyle: this.label(pwUp, pwErrText ? "#ffb30f" : "#fff"),
       emailHint: s.emailFocus ? "E-Mail" : "",
       pwHint: s.pwFocus ? "Password" : "",
       focusEmail: () => this.setState({ emailFocus: true }),
@@ -504,16 +639,21 @@ class Component extends DCLogic {
       recoveryEmail: s.rEmail,
       recoveryEmailShown: validEmail ? s.rEmail.trim() : "your e-mail",
       recoveryHint: s.rFocus ? "name@company.com" : "",
-      recoveryError: s.rTouched && !!s.rEmail && !validEmail,
-      recoveryLabelStyle: this.label(rUp, s.rTouched && !!s.rEmail && !validEmail ? "#ffb30f" : "#fff"),
+      recoveryError: !!recoveryErrorText, recoveryErrorText,
+      recoveryDescribedBy: describe("recovery-email-error", recoveryErrorText),
+      recoveryLabelStyle: this.label(rUp, recoveryErrorText ? "#ffb30f" : "#fff"),
+      submitRecovery: e => this.submitRecovery(e),
       onRecoveryEmail: e => this.setState({ rEmail: e.target.value }),
       focusRecovery: () => this.setState({ rFocus: true }),
       blurRecovery: () => this.setState({ rFocus: false, rTouched: true }),
-      sendDisabled: !validEmail,
-      sendBtnStyle: this.btn(!validEmail),
+      sendBtnStyle: this.btn(),
 
       codeCells: s.code.map((v, i) => ({
         value: v,
+        id: "code-digit-" + (i + 1),
+        label: "Digit " + (i + 1) + " of 6",
+        ac: i === 0 ? "one-time-code" : "off",
+        invalid: codeError && v.length !== 1,
         onChange: e => this.setCode(i, e.target.value),
         onKeyDown: e => {
           const inputs = e.target.parentNode.querySelectorAll("input");
@@ -521,12 +661,17 @@ class Component extends DCLogic {
           else if (/^[0-9]$/.test(e.key) && i < 5) setTimeout(() => inputs[i + 1].focus(), 0);
         }
       })),
-      verifyDisabled: !codeFull,
-      verifyBtnStyle: this.btn(!codeFull),
+      codeError, codeDescribedBy: codeError ? "code-error" : undefined,
+      submitCode: e => this.submitCode(e),
+      verifyBtnStyle: this.btn(),
 
       np1: s.np1, np2: s.np2, npType: s.npShow ? "text" : "password",
-      np1LabelStyle: this.label(s.np1Focus || !!s.np1, "#fff"),
-      np2LabelStyle: this.label(s.np2Focus || !!s.np2, mismatch ? "#ffb30f" : "#fff"),
+      np1LabelStyle: this.label(s.np1Focus || !!s.np1, np1ErrText ? "#ffb30f" : "#fff"),
+      np2LabelStyle: this.label(s.np2Focus || !!s.np2, np2ErrText ? "#ffb30f" : "#fff"),
+      np1Invalid: !!np1ErrText, np1ErrText, np1DescribedBy: describe("reset-password-error", np1ErrText, "reset-password-rules"),
+      np2Invalid: !!np2ErrText, np2ErrText, np2DescribedBy: describe("reset-password-repeat-error", np2ErrText),
+      npToggleLabel: s.npShow ? "Hide password" : "Show password",
+      submitReset: e => this.submitReset(e),
       onNp1: e => this.setState({ np1: e.target.value }),
       onNp2: e => this.setState({ np2: e.target.value }),
       focusNp1: () => this.setState({ np1Focus: true }),
@@ -534,9 +679,7 @@ class Component extends DCLogic {
       focusNp2: () => this.setState({ np2Focus: true }),
       blurNp2: () => this.setState({ np2Focus: false }),
       toggleNp: () => this.setState(x => ({ npShow: !x.npShow })),
-      mismatch,
-      saveDisabled: !(strong && s.np1 === s.np2),
-      saveBtnStyle: this.btn(!(strong && s.np1 === s.np2))
+      saveBtnStyle: this.btn()
     };
   }
 }
