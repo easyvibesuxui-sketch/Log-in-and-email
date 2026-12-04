@@ -1,6 +1,6 @@
 # SAM / RAM — Auth & Activation Handoff
 
-Updated: 2026-12-03
+Updated: 2026-12-04
 
 ## Live prototypes (GitHub Pages)
 
@@ -87,12 +87,24 @@ Where the email CTA points, by `linkState`:
 
 ## Validation rules in the prototype
 
+- **Buttons are always enabled.** Sign in, Send code, Verify code, Save password and Join never grey out. Pressing one with missing or wrong input keeps the person on the screen, shows the reason under the field in Honey and moves focus to the first field to fix. These errors show after the first press and update while the person types (they disappear once fixed).
+- **Login:** empty e-mail "Enter your e-mail.", wrong format "Enter a valid e-mail address.", empty password "Enter your password.". Empty fields no longer sign in.
 - **Login e-mail:** the prototype knows one account, `workEmail` (default `m.becker@baugruppe-nord.de`, the invited account from the e-mail; any letter case). Sign in with any other e-mail shows the "not added by an administrator" error; editing the e-mail clears it.
 - **Google / Microsoft on login:** sign in by default; with `ssoError` on, they show the "not added by an administrator" error for that provider.
-- **Recovery email:** basic `name@domain.tld` pattern. The button stays disabled until the email is valid.
-- **Code:** 6 inputs, digits only, one per field. Continue is enabled once all 6 are filled.
+- **Recovery email:** basic `name@domain.tld` pattern. "Send code" with an empty field shows "Enter your e-mail.", with a wrong format "Enter a valid e-mail address." (the format error also shows after leaving a filled field).
+- **Code:** 6 inputs, digits only, one per field. "Verify code" with empty cells shows "Enter all 6 digits of the code." and focuses the first empty cell.
 - **Resend code:** 30-second cooldown with a countdown, and the inputs are cleared.
-- **New password (activation and reset):** five rules, listed under the field and each turning Mantis green when met: at least 8 characters, 1 number, 1 uppercase letter, 1 lowercase letter, 1 special character. "Join" / "Save password" stay disabled until all five are met and the repeat field matches; otherwise a mismatch error shows.
+- **New password (activation and reset):** five rules, listed under the field (no "*" in front) and each turning Mantis green when met: at least 8 characters, 1 number, 1 uppercase letter, 1 lowercase letter, 1 special character. Pressing "Join" / "Save password" shows "Enter a new password." or "This password doesn't meet all the requirements below." under the first field and "Repeat your new password." or "Passwords don't match." under the second. "Passwords don't match." also shows while typing in the repeat field.
+
+## Forms and accessibility
+
+- **Real forms:** every step with input (login, recovery, code, new password, activation) is a `<form noValidate>` with a `type="submit"` button, so Enter in any field submits. SSO buttons and links stay outside the submit path.
+- **Labels:** every field has `<label for>` + `id` (`login-email`, `login-password`, `recovery-email`, `reset-password`, `reset-password-repeat`, `welcome-password`, `welcome-password-repeat`). The code cells are a group "6-digit code" with "Digit 1 of 6" … "Digit 6 of 6". Screen readers say "Email", "Password", "New password", not just "text field".
+- **Autofill:** `name` and `autocomplete` on every field: `username` + `current-password` on login, `email` on recovery, `one-time-code` on the first code cell, `new-password` on both new-password fields. The new-password forms carry a hidden `username` field (the invited / recovery e-mail) so password managers save the right account.
+- **Errors:** each error sits under its field with an `id`, `role="alert"`; the field gets `aria-invalid="true"` and `aria-describedby` pointing to it (the new-password fields also point to the rules list).
+- **"*":** only marks required fields (`required` on the input; the star itself is `aria-hidden`). Errors and password rules no longer start with "*".
+- **Wording:** one term, "Sign in": the login heading is "Sign in" and the done screen button "Back to sign in".
+- **Eye button:** its name follows the state, "Show password" ↔ "Hide password", with `aria-controls` on the field(s) it toggles.
 
 ## Component props (`SAM Login Deploy`)
 
@@ -112,7 +124,7 @@ Invitation email props: `linkState` (`valid`/`used`/`broken`), `expiryDays` (def
 
 - **Fonts:** ABC Favorit Expanded (`FavoritExp`) for headlines, ABC Favorit Extended (`FavoritExt`) for UI, with Helvetica as fallback. These are licensed Dinamo fonts and are currently inlined in the prototype, so production needs a proper web license.
 - **Palette:** every screen, e-mail and the map use the Syn design system colours (Figma names). Login and activation are dark: ground Eerie Black `#151515`; text White `#ffffff`, supporting copy Cultured `#f1f1f1`, secondary and placeholders Silver Chalince `#a7b0b3` (8.3:1 on Eerie Black); field lines and outline-button borders Silver Chalince (field boundaries need 3:1); dividers, notices and button hover fills Jet `#343434`.
-- **Primary button (login):** Candy Apple `#ff1900` with White text, bold 14px (design choice; white on Candy Apple is 3.9:1, which passes WCAG AA only for large text, 18.66px bold; Eerie Black text would be 4.7:1). Hover fades to 74% opacity (Syn hover). Disabled: Gray X `#b9b9b9` with Jet `#343434` text (6.4:1).
+- **Primary button (login):** red `#d91500` with White text, bold 14px: 5.2:1, passes WCAG AA 4.5:1 (changed 2026-12-04 from Candy Apple `#ff1900`, which was 3.9:1). Used by Sign in, Send code, Verify code, Save password, Join and Back to sign in. Candy Apple stays for the logo-level accents (kickers, notice icons, link hover), not as a text background. Hover fades to 74% opacity (Syn hover). There is no disabled state any more (see Validation rules). `#d91500` is not a Syn token yet; it could move into Syn as a darker Candy Apple for button fills.
 - **Status:** inline errors Honey `#ffb30f` (10.2:1 on Eerie Black; Syn's error red Vermilion `#ec0808` is only 4.0:1 on the dark ground, so it is not used there) · success Mantis `#71c562` · brand red for kickers and required marks Candy Apple `#ff1900`.
 - **Primary button:** 320px max width, 15px vertical padding, 14px bold, no radius
 - **Inputs:** one style on every login screen (login, forgot password, new password, activation): 64px line with a Silver Chalince underline, floating label in ABC Favorit Expanded Medium (15px in the field → 12px above it when focused or filled, 130ms), 16px value, eye toggle on password fields. The activation screen uses the same underline fields, no boxed inputs.
